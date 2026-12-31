@@ -1,0 +1,278 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="raahi_world">
+    <physics name="1ms" type="ignored"><max_step_size>0.001</max_step_size><real_time_factor>1.0</real_time_factor></physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"></plugin>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"></plugin>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"></plugin>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"></plugin>
+    <plugin filename="gz-sim-navsat-system" name="gz::sim::systems::NavSat"></plugin>
+    <spherical_coordinates><surface_model>EARTH_WGS84</surface_model><latitude_deg>10.0</latitude_deg><longitude_deg>76.25</longitude_deg><elevation>0</elevation></spherical_coordinates>
+    <light type="directional" name="sun"><cast_shadows>true</cast_shadows><pose>0 0 10 0 0 0</pose><diffuse>0.9 0.9 0.9 1</diffuse><direction>-0.4 0.2 -0.9</direction></light>
+    <model name="ground"><static>true</static><pose>0 0 -0.05 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>20 20 0.1</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>20 20 0.1</size></box></geometry><material><ambient>0.35 0.45 0.25 1</ambient><diffuse>0.35 0.45 0.25 1</diffuse></material></visual>
+    </link></model>
+    <model name="ramp_up"><static>true</static><pose>2.5860 0 0.1311 0 -0.2618 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>1.2 1.0 0.05</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>1.2 1.0 0.05</size></box></geometry><material><ambient>0.5 0.4 0.3 1</ambient><diffuse>0.5 0.4 0.3 1</diffuse></material></visual>
+    </link></model>
+    <model name="ramp_top"><static>true</static><pose>3.5591 0 0.2856 0 0 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.8 1.0 0.05</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.8 1.0 0.05</size></box></geometry><material><ambient>0.5 0.4 0.3 1</ambient><diffuse>0.5 0.4 0.3 1</diffuse></material></visual>
+    </link></model>
+    <model name="ramp_down"><static>true</static><pose>4.5322 0 0.1311 0 0.2618 0</pose><link name="l">
+      <collision name="c"><geometry><box><size>1.2 1.0 0.05</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>1.2 1.0 0.05</size></box></geometry><material><ambient>0.5 0.4 0.3 1</ambient><diffuse>0.5 0.4 0.3 1</diffuse></material></visual>
+    </link></model>
+    <model name="log_small"><static>true</static><pose>2.00 2.0 0.0250 1.5708 0 0</pose><link name="l">
+      <collision name="c"><geometry><cylinder><radius>0.025</radius><length>1.0</length></cylinder></geometry></collision>
+      <visual name="v"><geometry><cylinder><radius>0.025</radius><length>1.0</length></cylinder></geometry><material><ambient>0.4 0.25 0.1 1</ambient><diffuse>0.4 0.25 0.1 1</diffuse></material></visual>
+    </link></model>
+    <model name="log_large"><static>true</static><pose>3.60 2.0 0.0275 1.5708 0 0</pose><link name="l">
+      <collision name="c"><geometry><cylinder><radius>0.0275</radius><length>1.0</length></cylinder></geometry></collision>
+      <visual name="v"><geometry><cylinder><radius>0.0275</radius><length>1.0</length></cylinder></geometry><material><ambient>0.4 0.25 0.1 1</ambient><diffuse>0.4 0.25 0.1 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_0"><static>true</static><pose>3.738 -2.503 0.0083 0 0 1.907</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.106 0.085 0.0167</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.106 0.085 0.0167</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_1"><static>true</static><pose>1.654 -1.554 0.0108 0 0 1.708</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.066 0.053 0.0216</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.066 0.053 0.0216</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_2"><static>true</static><pose>2.319 -1.653 0.0081 0 0 3.090</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.103 0.083 0.0161</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.103 0.083 0.0161</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_3"><static>true</static><pose>3.615 -2.387 0.0122 0 0 1.912</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.066 0.053 0.0245</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.066 0.053 0.0245</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_4"><static>true</static><pose>2.931 -2.440 0.0120 0 0 1.563</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.089 0.071 0.024</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.089 0.071 0.024</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_5"><static>true</static><pose>3.692 -2.180 0.0083 0 0 0.703</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.075 0.06 0.0165</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.075 0.06 0.0165</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_6"><static>true</static><pose>3.642 -1.902 0.0094 0 0 0.841</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.077 0.061 0.0189</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.077 0.061 0.0189</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_7"><static>true</static><pose>2.957 -2.029 0.0082 0 0 0.681</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.105 0.084 0.0164</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.105 0.084 0.0164</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_8"><static>true</static><pose>1.696 -2.048 0.0106 0 0 1.136</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.088 0.071 0.0211</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.088 0.071 0.0211</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_9"><static>true</static><pose>3.703 -1.539 0.0059 0 0 1.200</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.052 0.042 0.0118</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.052 0.042 0.0118</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_10"><static>true</static><pose>3.579 -1.955 0.0044 0 0 2.576</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.092 0.073 0.0087</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.092 0.073 0.0087</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_11"><static>true</static><pose>2.105 -1.433 0.0072 0 0 1.349</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.059 0.047 0.0144</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.059 0.047 0.0144</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_12"><static>true</static><pose>3.548 -2.126 0.0121 0 0 0.965</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.075 0.06 0.0243</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.075 0.06 0.0243</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_13"><static>true</static><pose>2.220 -1.548 0.0049 0 0 2.881</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.096 0.077 0.0098</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.096 0.077 0.0098</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_14"><static>true</static><pose>3.248 -1.854 0.0047 0 0 0.746</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.056 0.045 0.0093</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.056 0.045 0.0093</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_15"><static>true</static><pose>3.020 -1.968 0.0046 0 0 2.213</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.075 0.06 0.0092</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.075 0.06 0.0092</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_16"><static>true</static><pose>2.163 -2.001 0.0095 0 0 1.053</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.046 0.037 0.019</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.046 0.037 0.019</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_17"><static>true</static><pose>2.804 -2.524 0.0088 0 0 0.707</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.084 0.068 0.0177</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.084 0.068 0.0177</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_18"><static>true</static><pose>2.451 -2.465 0.0073 0 0 2.096</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.045 0.036 0.0145</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.045 0.036 0.0145</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_19"><static>true</static><pose>2.753 -1.478 0.0083 0 0 1.849</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.074 0.059 0.0165</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.074 0.059 0.0165</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_20"><static>true</static><pose>3.004 -2.213 0.0052 0 0 2.372</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.047 0.037 0.0105</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.047 0.037 0.0105</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_21"><static>true</static><pose>3.123 -2.380 0.0072 0 0 0.894</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.076 0.061 0.0145</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.076 0.061 0.0145</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_22"><static>true</static><pose>3.558 -1.625 0.0075 0 0 2.580</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.06 0.048 0.0151</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.06 0.048 0.0151</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_23"><static>true</static><pose>1.944 -1.998 0.0041 0 0 2.821</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.084 0.067 0.0081</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.084 0.067 0.0081</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_24"><static>true</static><pose>3.406 -2.190 0.0087 0 0 2.349</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.065 0.052 0.0174</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.065 0.052 0.0174</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_25"><static>true</static><pose>2.837 -2.018 0.0085 0 0 0.355</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.082 0.065 0.0169</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.082 0.065 0.0169</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_26"><static>true</static><pose>3.366 -2.175 0.0122 0 0 1.990</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.103 0.082 0.0245</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.103 0.082 0.0245</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_27"><static>true</static><pose>3.253 -2.498 0.0045 0 0 2.951</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.094 0.075 0.0091</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.094 0.075 0.0091</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_28"><static>true</static><pose>1.803 -1.958 0.0122 0 0 2.611</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.057 0.046 0.0244</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.057 0.046 0.0244</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_29"><static>true</static><pose>3.370 -2.130 0.0100 0 0 2.357</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.109 0.087 0.02</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.109 0.087 0.02</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_30"><static>true</static><pose>3.211 -2.145 0.0119 0 0 2.462</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.067 0.054 0.0238</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.067 0.054 0.0238</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_31"><static>true</static><pose>3.002 -2.207 0.0119 0 0 2.031</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.045 0.036 0.0237</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.045 0.036 0.0237</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_32"><static>true</static><pose>3.505 -2.102 0.0093 0 0 1.005</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.095 0.076 0.0187</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.095 0.076 0.0187</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_33"><static>true</static><pose>2.446 -1.691 0.0064 0 0 2.746</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.066 0.053 0.0128</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.066 0.053 0.0128</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_34"><static>true</static><pose>3.722 -1.808 0.0107 0 0 0.266</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.084 0.067 0.0214</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.084 0.067 0.0214</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_35"><static>true</static><pose>2.962 -1.402 0.0042 0 0 1.534</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.084 0.067 0.0083</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.084 0.067 0.0083</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_36"><static>true</static><pose>3.709 -2.398 0.0042 0 0 2.636</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.105 0.084 0.0083</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.105 0.084 0.0083</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_37"><static>true</static><pose>1.545 -2.555 0.0073 0 0 2.362</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.061 0.049 0.0147</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.061 0.049 0.0147</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_38"><static>true</static><pose>2.819 -2.291 0.0050 0 0 2.816</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.092 0.074 0.0101</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.092 0.074 0.0101</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_39"><static>true</static><pose>3.513 -1.954 0.0090 0 0 2.106</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.049 0.04 0.018</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.049 0.04 0.018</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_40"><static>true</static><pose>3.345 -2.331 0.0100 0 0 2.858</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.097 0.077 0.02</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.097 0.077 0.02</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_41"><static>true</static><pose>3.017 -1.719 0.0118 0 0 2.986</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.075 0.06 0.0236</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.075 0.06 0.0236</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_42"><static>true</static><pose>1.960 -1.614 0.0114 0 0 0.703</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.047 0.038 0.0228</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.047 0.038 0.0228</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_43"><static>true</static><pose>3.294 -2.249 0.0052 0 0 1.486</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.073 0.058 0.0104</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.073 0.058 0.0104</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_44"><static>true</static><pose>3.502 -1.987 0.0072 0 0 2.962</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.096 0.077 0.0143</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.096 0.077 0.0143</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_45"><static>true</static><pose>3.053 -2.225 0.0124 0 0 1.665</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.094 0.075 0.0249</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.094 0.075 0.0249</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_46"><static>true</static><pose>1.852 -2.293 0.0119 0 0 0.793</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.106 0.085 0.0237</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.106 0.085 0.0237</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_47"><static>true</static><pose>3.034 -2.216 0.0057 0 0 2.631</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.084 0.067 0.0113</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.084 0.067 0.0113</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_48"><static>true</static><pose>2.062 -2.558 0.0119 0 0 0.508</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.057 0.046 0.0238</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.057 0.046 0.0238</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_49"><static>true</static><pose>1.852 -1.406 0.0054 0 0 1.309</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.097 0.078 0.0109</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.097 0.078 0.0109</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_50"><static>true</static><pose>2.419 -1.523 0.0086 0 0 0.115</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.085 0.068 0.0173</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.085 0.068 0.0173</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_51"><static>true</static><pose>2.980 -1.726 0.0078 0 0 0.010</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.067 0.053 0.0157</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.067 0.053 0.0157</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_52"><static>true</static><pose>2.068 -1.679 0.0060 0 0 2.331</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.047 0.037 0.0121</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.047 0.037 0.0121</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_53"><static>true</static><pose>2.290 -2.430 0.0074 0 0 2.810</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.105 0.084 0.0148</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.105 0.084 0.0148</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_54"><static>true</static><pose>3.108 -1.541 0.0121 0 0 1.780</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.103 0.082 0.0242</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.103 0.082 0.0242</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_55"><static>true</static><pose>3.169 -1.690 0.0068 0 0 1.941</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.099 0.079 0.0135</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.099 0.079 0.0135</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_56"><static>true</static><pose>1.848 -2.538 0.0097 0 0 1.023</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.099 0.079 0.0195</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.099 0.079 0.0195</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_57"><static>true</static><pose>2.586 -1.724 0.0117 0 0 2.905</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.054 0.043 0.0234</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.054 0.043 0.0234</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_58"><static>true</static><pose>2.658 -1.689 0.0114 0 0 3.001</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.095 0.076 0.0227</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.095 0.076 0.0227</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+    <model name="rock_59"><static>true</static><pose>3.678 -2.310 0.0100 0 0 0.226</pose><link name="l">
+      <collision name="c"><geometry><box><size>0.071 0.057 0.0199</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.071 0.057 0.0199</size></box></geometry><material><ambient>0.45 0.45 0.45 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+    </link></model>
+  </world>
+</sdf>
